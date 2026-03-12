@@ -2,14 +2,17 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 
+const initialTask = ['Primo', 'Secondo', 'Contorno', 'Dessert']
 
 function App() {
   const [newTask, setNewTask] = useState('')
-  const task = ['Primo', 'Secondo', 'Contorno', 'Dessert']
+  const [task, setTask] = useState(initialTask)
 
   function handleSubmit(e) {
     e.preventDefault()
     console.log(newTask)
+    setTask([newTask, ...task])
+    console.log(task)
   }
 
   return (
