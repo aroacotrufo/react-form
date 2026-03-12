@@ -18,7 +18,15 @@ function App() {
         <h1>Menu</h1>
         <div className='card p-3'>
           <form onSubmit={handleSubmit}>
+            <div className='d-flex gap-1'>
+              <input className='form-control'
+                type="text"
+                value={newTask}
+                onChange={e => setNewTask(e.target.value)}
+                placeholder="Aggiungi task qui" />
+              <button className='btn btn-dark' type="submit">Invia</button>
 
+            </div>
           </form>
 
           <ul className="list-group mt-3">
